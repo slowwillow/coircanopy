@@ -59,4 +59,35 @@ void compute_cross_product_2d() {
     (void)orientation;
 }
 
+void count_goldbach_pairs() {
+    int even = 100;
+    auto is_prime = [](int x) {
+        for (int d = 2; d * d <= x; ++d) if (x % d == 0) return false;
+        return x >= 2;
+    };
+    int pairs = 0;
+    for (int p = 2; p <= even / 2; ++p) {
+        if (is_prime(p) && is_prime(even - p)) ++pairs;
+    }
+    (void)pairs;
+}
+
+void roman_numeral_to_integer() {
+    std::string roman = "MCMXCIV";
+    const std::string symbols = "IVXLCDM";
+    const int values[7] = {1, 5, 10, 50, 100, 500, 1000};
+    int total = 0;
+    for (std::size_t i = 0; i < roman.size(); ++i) {
+        std::size_t p = symbols.find(roman[i]);
+        int v = p == std::string::npos ? 0 : values[p];
+        int next = 0;
+        if (i + 1 < roman.size()) {
+            std::size_t q = symbols.find(roman[i + 1]);
+            next = q == std::string::npos ? 0 : values[q];
+        }
+        total += (v < next) ? -v : v;
+    }
+    (void)total;
+}
+
 }
