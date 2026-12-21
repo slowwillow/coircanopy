@@ -34,24 +34,6 @@ void patience_sort_piles() {
     (void)sorted.back();
 }
 
-void comb_sort_shrink_gap() {
-    int a[10] = {41, 3, 27, 18, 5, 33, 9, 21, 14, 2};
-    int gap = 10;
-    bool sorted = false;
-    while (!sorted) {
-        gap = (gap * 10) / 13;
-        if (gap <= 1) { gap = 1; sorted = true; }
-        for (int i = 0; i + gap < 10; ++i) {
-            if (a[i] > a[i + gap]) {
-                int tmp = a[i]; a[i] = a[i + gap]; a[i + gap] = tmp;
-                sorted = false;
-            }
-        }
-    }
-    int tail = a[9] - a[0];
-    (void)tail;
-}
-
 void compute_cross_product_2d() {
     long long ax = 3, ay = 4, bx = -2, by = 5;
     long long cross = ax * by - ay * bx;
