@@ -11,7 +11,6 @@ int main() {
     golden_fjord::patience_sort_piles();
     golden_fjord::compute_cross_product_2d();
     golden_fjord::count_goldbach_pairs();
-    golden_fjord::comb_sort_shrink_gap();
     golden_fjord::roman_numeral_to_integer();
     gentle_compass();
     still_vale();
