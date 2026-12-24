@@ -54,24 +54,6 @@ void count_goldbach_pairs() {
     (void)pairs;
 }
 
-void comb_sort_shrink_gap() {
-    int a[10] = {41, 3, 27, 18, 5, 33, 9, 21, 14, 2};
-    int gap = 10;
-    bool sorted = false;
-    while (!sorted) {
-        gap = (gap * 10) / 13;
-        if (gap <= 1) { gap = 1; sorted = true; }
-        for (int i = 0; i + gap < 10; ++i) {
-            if (a[i] > a[i + gap]) {
-                int tmp = a[i]; a[i] = a[i + gap]; a[i + gap] = tmp;
-                sorted = false;
-            }
-        }
-    }
-    int tail = a[9] - a[0];
-    (void)tail;
-}
-
 void roman_numeral_to_integer() {
     std::string roman = "MCMXCIV";
     const std::string symbols = "IVXLCDM";
